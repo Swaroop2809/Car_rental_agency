@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/login.css">
+    <title>Login - CarRental</title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="logo">
+        <i class="fas fa-car"></i>
+      </div>
+      <div class="text-center name">Welcome Back</div>
+      <div class="text-center subtitle">Login to access your account</div>
+      <form class="mt-4" onsubmit="handleLogin(event)">
+          <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" name="email" id="email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-field">
+              <label for="pass">Password</label>
+              <input type="password" name="pass" id="pass" placeholder="Enter your password" required>
+          </div>
+          <button class="btn mt-3" type="submit">Login</button>
+      </form>
+      <div class="text-center mt-3">
+          <a href="#">Forgot password?</a>
+      </div>
+      <div class="text-center mt-2">
+          Don't have an account? <a href="customersRegistration.html">Sign up</a>
+      </div>
+  </div>
+    
+    <script>
+      function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('pass').value;
+        
+        if(email && pass) {
+          // Check if customer or agency
+          const isCustomer = localStorage.getItem('customerEmail') === email;
+          const isAgency = localStorage.getItem('isAgencyRegistered') === 'true';
+          
+          if(isCustomer) {
+            alert('Login successful! Welcome Customer.');
+            window.location.href = 'CustomerDashboard.html';
+          } else if(isAgency || email.includes('agency')) {
+            alert('Login successful! Welcome Agency.');
+            window.location.href = 'AgencyDashboard.html';
+          } else {
+            alert('Login successful!');
+            window.location.href = 'CustomerDashboard.html';
+          }
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

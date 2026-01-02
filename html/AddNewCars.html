@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/AddNewCar.css" />
+    <title>Add New Car - CarRental</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="titled"><i class="fas fa-car-side"></i> Add New Vehicle</div>
+      <p class="subtitle">Fill in the details to add a new car to your fleet</p>
+      
+      <div class="form">
+        <form onsubmit="handleSubmit(event)">
+          <div class="inputbox">
+            <label for="carimage"><i class="fas fa-image"></i> Upload Car Image *</label>
+            <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p style="margin: 10px 0 0 0; color: #6b7280;">Click to upload car image</p>
+              <small style="color: #9ca3af;">PNG, JPG up to 5MB</small>
+            </div>
+            <input type="file" id="fileInput" name="my_image" accept="image/*" style="display: none;" required />
+          </div>
+
+          <div class="inputbox">
+            <label for="VehicleModel"><i class="fas fa-car"></i> Vehicle Model *</label>
+            <input type="text" id="VehicleModel" name="VehicleModel" placeholder="e.g., Honda City, Toyota Innova" required />
+          </div>
+
+          <div class="inputbox">
+            <label for="VehicleNumber"><i class="fas fa-hashtag"></i> Vehicle Number *</label>
+            <input type="text" id="VehicleNumber" name="VehicleNumber" placeholder="e.g., MH12AB1234" required />
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="inputbox">
+                <label for="seatingcapacity"><i class="fas fa-users"></i> Seating Capacity *</label>
+                <select id="seatingcapacity" name="seatingcapacity" required>
+                  <option value="">Select capacity</option>
+                  <option value="2">2 Seater</option>
+                  <option value="4">4 Seater</option>
+                  <option value="5">5 Seater</option>
+                  <option value="7">7 Seater</option>
+                  <option value="8">8 Seater</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="inputbox">
+                <label for="rentperday"><i class="fas fa-rupee-sign"></i> Rent per Day *</label>
+                <input type="number" id="rentperday" name="rentperday" placeholder="e.g., 2000" min="1" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="inputbox">
+                <label for="fueltype"><i class="fas fa-gas-pump"></i> Fuel Type *</label>
+                <select id="fueltype" name="fueltype" required>
+                  <option value="">Select fuel type</option>
+                  <option value="Petrol">Petrol</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="inputbox">
+                <label for="transmission"><i class="fas fa-cog"></i> Transmission *</label>
+                <select id="transmission" name="transmission" required>
+                  <option value="">Select transmission</option>
+                  <option value="Manual">Manual</option>
+                  <option value="Automatic">Automatic</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="inputbox">
+            <label for="cartype"><i class="fas fa-car-side"></i> Car Type *</label>
+            <select id="cartype" name="cartype" required>
+              <option value="">Select car type</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Van">Van</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="Add"><i class="fas fa-plus-circle"></i> Add Vehicle</button>
+          <button type="button" onclick="backtodashboard()" class="cancel"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../JS/AddNewCars.js"></script>
+    <script>
+      document.getElementById('fileInput').addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name;
+        if(fileName) {
+          document.querySelector('.file-upload p').textContent = fileName;
+        }
+      });
+      
+      function handleSubmit(e) {
+        e.preventDefault();
+        const carModel = document.getElementById('VehicleModel').value;
+        alert(`${carModel} added successfully to your fleet!`);
+        window.location.href = 'AgencyDashboard.html';
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

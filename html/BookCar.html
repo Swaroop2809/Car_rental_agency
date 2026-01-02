@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      * { font-family: 'Inter', sans-serif; }
+      body { background: #f8f9fa; }
+      .navbar { background: white !important; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 1rem 0; }
+      .booking-container { max-width: 900px; margin: 50px auto; padding: 0 20px; }
+      .booking-card { background: white; border-radius: 24px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+      .booking-header { text-align: center; margin-bottom: 40px; }
+      .booking-title { font-size: 2.2rem; font-weight: 700; color: #1f2937; margin-bottom: 10px; }
+      .booking-subtitle { color: #6b7280; font-size: 1.1rem; }
+      .form-label { font-weight: 600; color: #374151; margin-bottom: 8px; }
+      .form-control, .form-select { padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; transition: all 0.3s; }
+      .form-control:focus, .form-select:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+      .car-preview { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); border-radius: 16px; padding: 30px; color: white; margin-bottom: 30px; }
+      .car-preview h4 { font-weight: 700; margin-bottom: 15px; }
+      .car-specs { display: flex; gap: 20px; flex-wrap: wrap; }
+      .spec-item { display: flex; align-items: center; gap: 8px; }
+      .price-summary { background: #f9fafb; border-radius: 16px; padding: 25px; margin-top: 30px; }
+      .price-row { display: flex; justify-content: space-between; margin-bottom: 15px; }
+      .total-price { font-size: 1.8rem; font-weight: 700; color: #6366f1; }
+      .btn-book { width: 100%; padding: 16px; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+      .btn-book:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4); }
+    </style>
+    <title>Book Car - CarRental</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="CustomerDashboard.html" style="font-weight: 700; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-car"></i> CarRental</a>
+        <div class="ms-auto">
+          <a href="CustomerDashboard.html" class="btn btn-sm" style="background: #f3f4f6; border-radius: 50px; padding: 8px 20px; margin-right: 10px;"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+          <a href="login.html" class="btn btn-sm" style="background: #f3f4f6; border-radius: 50px; padding: 8px 20px;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="booking-container">
+      <div class="booking-card">
+        <div class="booking-header">
+          <h1 class="booking-title"><i class="fas fa-calendar-check"></i> Book Your Car</h1>
+          <p class="booking-subtitle">Fill in the details to complete your booking</p>
+        </div>
+
+        <div class="car-preview" id="carPreview">
+          <h4><i class="fas fa-car"></i> Selected Vehicle</h4>
+          <div class="car-specs">
+            <div class="spec-item"><i class="fas fa-car-side"></i> <span id="carName">Honda City</span></div>
+            <div class="spec-item"><i class="fas fa-users"></i> <span>4 Seats</span></div>
+            <div class="spec-item"><i class="fas fa-cog"></i> <span>Automatic</span></div>
+            <div class="spec-item"><i class="fas fa-rupee-sign"></i> <span id="carPrice">₹2,000/day</span></div>
+          </div>
+        </div>
+
+        <form id="bookingForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-user"></i> Full Name *</label>
+              <input type="text" class="form-control" id="customerName" placeholder="Enter your name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-envelope"></i> Email *</label>
+              <input type="email" class="form-control" id="customerEmail" placeholder="your@email.com" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-phone"></i> Mobile Number *</label>
+              <input type="tel" class="form-control" id="customerPhone" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-id-card"></i> License Number *</label>
+              <input type="text" class="form-control" id="licenseNumber" placeholder="DL1234567890" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-calendar-alt"></i> Pickup Date *</label>
+              <input type="date" class="form-control" id="pickupDate" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-calendar-alt"></i> Return Date *</label>
+              <input type="date" class="form-control" id="returnDate" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-clock"></i> Pickup Time *</label>
+              <input type="time" class="form-control" id="pickupTime" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label"><i class="fas fa-map-marker-alt"></i> Pickup Location *</label>
+              <select class="form-select" id="pickupLocation" required>
+                <option value="">Select location</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Pune">Pune</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"><i class="fas fa-comment"></i> Special Requirements (Optional)</label>
+            <textarea class="form-control" id="specialRequirements" rows="3" placeholder="Any special requests or requirements..."></textarea>
+          </div>
+
+          <div class="price-summary">
+            <h5 style="font-weight: 700; margin-bottom: 20px;">Price Summary</h5>
+            <div class="price-row">
+              <span>Rental per day</span>
+              <span id="pricePerDay">₹2,000</span>
+            </div>
+            <div class="price-row">
+              <span>Number of days</span>
+              <span id="numberOfDays">1</span>
+            </div>
+            <div class="price-row">
+              <span>Subtotal</span>
+              <span id="subtotal">₹2,000</span>
+            </div>
+            <div class="price-row">
+              <span>GST (18%)</span>
+              <span id="gst">₹360</span>
+            </div>
+            <hr>
+            <div class="price-row">
+              <span style="font-weight: 700; font-size: 1.2rem;">Total Amount</span>
+              <span class="total-price" id="totalAmount">₹2,360</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-book mt-4"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const carName = urlParams.get('car') || 'Honda City';
+      const carPrice = parseInt(urlParams.get('price')) || 2000;
+      
+      document.getElementById('carName').textContent = carName;
+      document.getElementById('carPrice').textContent = `₹${carPrice.toLocaleString()}/day`;
+      document.getElementById('pricePerDay').textContent = `₹${carPrice.toLocaleString()}`;
+      
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('pickupDate').min = today;
+      document.getElementById('returnDate').min = today;
+      
+      function calculatePrice() {
+        const pickupDate = new Date(document.getElementById('pickupDate').value);
+        const returnDate = new Date(document.getElementById('returnDate').value);
+        
+        if(pickupDate && returnDate && returnDate > pickupDate) {
+          const days = Math.ceil((returnDate - pickupDate) / (1000 * 60 * 60 * 24));
+          const subtotal = carPrice * days;
+          const gst = Math.round(subtotal * 0.18);
+          const total = subtotal + gst;
+          
+          document.getElementById('numberOfDays').textContent = days;
+          document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString()}`;
+          document.getElementById('gst').textContent = `₹${gst.toLocaleString()}`;
+          document.getElementById('totalAmount').textContent = `₹${total.toLocaleString()}`;
+        }
+      }
+      
+      document.getElementById('pickupDate').addEventListener('change', calculatePrice);
+      document.getElementById('returnDate').addEventListener('change', calculatePrice);
+      
+      document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const booking = {
+          car: carName,
+          customer: document.getElementById('customerName').value,
+          email: document.getElementById('customerEmail').value,
+          phone: document.getElementById('customerPhone').value,
+          license: document.getElementById('licenseNumber').value,
+          pickupDate: document.getElementById('pickupDate').value,
+          returnDate: document.getElementById('returnDate').value,
+          pickupTime: document.getElementById('pickupTime').value,
+          location: document.getElementById('pickupLocation').value,
+          total: document.getElementById('totalAmount').textContent
+        };
+        
+        localStorage.setItem('latestBooking', JSON.stringify(booking));
+        alert(`Booking Confirmed!\n\nCar: ${carName}\nTotal: ${booking.total}\n\nBooking ID: BK${Date.now()}`);
+        window.location.href = 'CustomerDashboard.html';
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

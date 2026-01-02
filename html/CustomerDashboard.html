@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      * { font-family: 'Inter', sans-serif; }
+      body { background: #f8f9fa; }
+      .navbar { background: white !important; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+      .welcome-section { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); padding: 40px; border-radius: 20px; color: white; margin: 30px 0; }
+      .welcome-title { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+      .section-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 30px; }
+      .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; color: #1f2937; }
+      .car-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 20px; transition: all 0.3s; }
+      .car-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2); }
+      .car-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; }
+      .btn-book { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border: none; padding: 10px 25px; border-radius: 50px; font-weight: 600; }
+      .booking-card { background: #f9fafb; border-left: 4px solid #6366f1; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
+      .badge-status { padding: 6px 15px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; }
+    </style>
+    <title>Customer Dashboard - CarRental</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="#" style="font-weight: 700; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-car"></i> CarRental</a>
+        <div class="ml-auto">
+          <a href="index.html" class="btn btn-sm" style="background: #f3f4f6; border-radius: 50px; padding: 8px 20px; margin-right: 10px;"><i class="fas fa-home"></i> Home</a>
+          <a href="login.html" class="btn btn-sm" style="background: #f3f4f6; border-radius: 50px; padding: 8px 20px;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="welcome-section">
+        <h1 class="welcome-title"><i class="fas fa-user-circle"></i> Welcome, <span id="customerName">Customer</span>!</h1>
+        <p style="opacity: 0.9; font-size: 1.1rem;">Browse available cars and manage your bookings</p>
+      </div>
+
+      <!-- Available Cars Section -->
+      <div class="section-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="section-title mb-0"><i class="fas fa-car-side"></i> Available Cars</h2>
+          <a href="AvialableCars.html" class="btn btn-sm btn-book">View All Cars</a>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-6">
+            <div class="car-card">
+              <div class="d-flex">
+                <div class="car-icon"><i class="fas fa-car"></i></div>
+                <div class="ml-3 flex-grow-1">
+                  <h5 style="font-weight: 700; margin-bottom: 5px;">Honda City</h5>
+                  <p style="color: #6b7280; margin-bottom: 10px;">Premium Sedan • 4 Seats • Auto</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: #6366f1;">₹2,000<small style="font-size: 0.9rem; color: #6b7280;">/day</small></span>
+                    <button class="btn btn-book btn-sm" onclick="bookCar('Honda City', 2000)">Book Now</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="car-card">
+              <div class="d-flex">
+                <div class="car-icon"><i class="fas fa-truck"></i></div>
+                <div class="ml-3 flex-grow-1">
+                  <h5 style="font-weight: 700; margin-bottom: 5px;">Toyota Innova</h5>
+                  <p style="color: #6b7280; margin-bottom: 10px;">Family SUV • 7 Seats • Manual</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: #6366f1;">₹3,500<small style="font-size: 0.9rem; color: #6b7280;">/day</small></span>
+                    <button class="btn btn-book btn-sm" onclick="bookCar('Toyota Innova', 3500)">Book Now</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="car-card">
+              <div class="d-flex">
+                <div class="car-icon"><i class="fas fa-car-side"></i></div>
+                <div class="ml-3 flex-grow-1">
+                  <h5 style="font-weight: 700; margin-bottom: 5px;">Maruti Swift</h5>
+                  <p style="color: #6b7280; margin-bottom: 10px;">Compact Hatchback • 4 Seats</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: #6366f1;">₹1,500<small style="font-size: 0.9rem; color: #6b7280;">/day</small></span>
+                    <button class="btn btn-book btn-sm" onclick="bookCar('Maruti Swift', 1500)">Book Now</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="car-card">
+              <div class="d-flex">
+                <div class="car-icon"><i class="fas fa-truck-pickup"></i></div>
+                <div class="ml-3 flex-grow-1">
+                  <h5 style="font-weight: 700; margin-bottom: 5px;">Mahindra XUV500</h5>
+                  <p style="color: #6b7280; margin-bottom: 10px;">Premium SUV • 7 Seats • Auto</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: #6366f1;">₹4,000<small style="font-size: 0.9rem; color: #6b7280;">/day</small></span>
+                    <button class="btn btn-book btn-sm" onclick="bookCar('Mahindra XUV500', 4000)">Book Now</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Bookings Section -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-calendar-check"></i> My Bookings</h2>
+        <div id="bookingsList">
+          <div class="booking-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 style="font-weight: 700; margin-bottom: 10px;">Honda City</h5>
+                <p style="margin-bottom: 5px; color: #6b7280;"><i class="fas fa-calendar"></i> Pickup: 25 Dec 2024 | Return: 28 Dec 2024</p>
+                <p style="margin-bottom: 5px; color: #6b7280;"><i class="fas fa-map-marker-alt"></i> Location: Mumbai</p>
+                <p style="margin-bottom: 0; color: #6b7280;"><i class="fas fa-receipt"></i> Booking ID: BK1234567890</p>
+              </div>
+              <div class="text-right">
+                <span class="badge badge-success badge-status">Confirmed</span>
+                <h4 style="color: #6366f1; font-weight: 700; margin-top: 10px;">₹7,080</h4>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-center" id="noBookings" style="display: none; padding: 40px; color: #6b7280;">
+            <i class="fas fa-calendar-times" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+            <p>No bookings yet. Start by booking a car!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const customerName = localStorage.getItem('customerName') || 'Customer';
+      document.getElementById('customerName').textContent = customerName;
+      
+      function bookCar(carName, price) {
+        window.location.href = `BookCar.html?car=${encodeURIComponent(carName)}&price=${price}`;
+      }
+      
+      // Load bookings from localStorage
+      const latestBooking = localStorage.getItem('latestBooking');
+      if(latestBooking) {
+        const booking = JSON.parse(latestBooking);
+        document.getElementById('bookingsList').innerHTML = `
+          <div class="booking-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 style="font-weight: 700; margin-bottom: 10px;">${booking.car}</h5>
+                <p style="margin-bottom: 5px; color: #6b7280;"><i class="fas fa-calendar"></i> Pickup: ${booking.pickupDate} | Return: ${booking.returnDate}</p>
+                <p style="margin-bottom: 5px; color: #6b7280;"><i class="fas fa-map-marker-alt"></i> Location: ${booking.location}</p>
+                <p style="margin-bottom: 0; color: #6b7280;"><i class="fas fa-receipt"></i> Booking ID: BK${Date.now()}</p>
+              </div>
+              <div class="text-right">
+                <span class="badge badge-success badge-status">Confirmed</span>
+                <h4 style="color: #6366f1; font-weight: 700; margin-top: 10px;">${booking.total}</h4>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
